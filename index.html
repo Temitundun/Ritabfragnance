@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riyab Fragrance Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink: #f9a8c0;
+      --pink-light: #fde8ef;
+      --pink-deep: #e87da0;
+      --lavender: #c9b8e8;
+      --lavender-light: #ede7f9;
+      --mint: #a8ddd4;
+      --mint-light: #e0f5f2;
+      --white: #fff;
+      --text: #3a2d35;
+      --text-muted: #8a7285;
+      --card-bg: #fff9fc;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--pink-light);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2.5rem;
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--pink-deep); letter-spacing: 1px; }
+    .logo span { color: var(--lavender); font-style: italic; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--pink-deep); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--pink-deep), var(--lavender));
+      color: white; border: none; padding: 0.6rem 1.4rem;
+      border-radius: 50px; font-size: 0.88rem; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-weight: 500;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232,125,160,0.4); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 25px; height: 2px; background: var(--pink-deep); border-radius: 2px; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--pink-light) 0%, var(--lavender-light) 50%, var(--mint-light) 100%);
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f9a8c0' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-badge {
+      display: inline-block; background: var(--white); color: var(--pink-deep);
+      font-size: 0.8rem; font-weight: 600; padding: 0.4rem 1.2rem;
+      border-radius: 50px; margin-bottom: 1.5rem;
+      box-shadow: 0 2px 12px rgba(232,125,160,0.2); letter-spacing: 1px; text-transform: uppercase;
+    }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.15; margin-bottom: 1.2rem; color: var(--text); }
+    .hero h1 em { color: var(--pink-deep); font-style: italic; }
+    .hero p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2.5rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-deep), var(--lavender));
+      color: white; padding: 0.85rem 2.2rem; border-radius: 50px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 20px rgba(232,125,160,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(232,125,160,0.5); }
+    .btn-secondary {
+      background: white; color: var(--pink-deep); padding: 0.85rem 2.2rem;
+      border-radius: 50px; text-decoration: none; font-weight: 600;
+      font-size: 0.95rem; border: 2px solid var(--pink-light);
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--pink-deep); background: var(--pink-light); }
+
+    /* FLOATING BUBBLES */
+    .bubble {
+      position: absolute; border-radius: 50%; opacity: 0.4; animation: float 6s ease-in-out infinite;
+    }
+    .bubble:nth-child(1) { width: 80px; height: 80px; background: var(--pink); top: 15%; left: 8%; animation-delay: 0s; }
+    .bubble:nth-child(2) { width: 50px; height: 50px; background: var(--lavender); top: 60%; left: 5%; animation-delay: 2s; }
+    .bubble:nth-child(3) { width: 100px; height: 100px; background: var(--mint); top: 20%; right: 8%; animation-delay: 1s; }
+    .bubble:nth-child(4) { width: 60px; height: 60px; background: var(--pink); bottom: 20%; right: 12%; animation-delay: 3s; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .section-label { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--pink-deep); margin-bottom: 0.6rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+    .section-subtitle { color: var(--text-muted); font-size: 1rem; line-height: 1.7; max-width: 520px; margin: 0 auto; }
+    .text-center { text-align: center; }
+
+    /* ABOUT */
+    .about-section { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; margin: 3rem auto 0; }
+    .about-image-wrap {
+      background: linear-gradient(135deg, var(--pink-light), var(--lavender-light));
+      border-radius: 30px; aspect-ratio: 4/5;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 20px 60px rgba(232,125,160,0.2);
+    }
+    .about-image-wrap .avatar-icon { font-size: 8rem; }
+    .about-tag {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      background: white; border-radius: 12px; padding: 0.8rem 1.2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .about-tag .dot { width: 10px; height: 10px; background: var(--mint); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+    .about-tag span { font-size: 0.85rem; font-weight: 600; }
+    .about-text { }
+    .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; margin-bottom: 1.2rem; }
+    .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .skill-tag {
+      background: var(--pink-light); color: var(--pink-deep);
+      padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.82rem; font-weight: 500;
+    }
+    .skill-tag.lavender { background: var(--lavender-light); color: #7b5ea7; }
+    .skill-tag.mint { background: var(--mint-light); color: #2a8c7e; }
+
+    /* STATS */
+    .stats-bar {
+      background: linear-gradient(135deg, var(--pink-deep), var(--lavender));
+      padding: 3rem 2rem; display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+    }
+    .stat { text-align: center; color: white; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 600; display: block; }
+    .stat-label { font-size: 0.85rem; opacity: 0.85; margin-top: 0.3rem; }
+
+    /* PERFUMES */
+    .perfume-section { background: var(--white); }
+    .perfume-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 1.8rem; max-width: 1200px; margin: 3rem auto 0; }
+    .perfume-card {
+      background: var(--card-bg); border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--pink-light); transition: all 0.3s; position: relative;
+      box-shadow: 0 2px 12px rgba(232,125,160,0.08);
+    }
+    .perfume-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(232,125,160,0.22); }
+    .perfume-img-wrap {
+      width: 100%; height: 220px; overflow: hidden; position: relative; background: var(--pink-light);
+    }
+    .perfume-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease;
+    }
+    .perfume-card:hover .perfume-img-wrap img { transform: scale(1.07); }
+    .perfume-img-overlay {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(58,45,53,0.18) 100%);
+    }
+    .perfume-badge {
+      position: absolute; top: 0.8rem; left: 0.8rem;
+      background: linear-gradient(135deg, var(--pink-deep), var(--lavender));
+      color: white; font-size: 0.68rem; font-weight: 700;
+      padding: 0.28rem 0.7rem; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .perfume-body { padding: 1.3rem 1.5rem 1.6rem; text-align: center; }
+    .perfume-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.45rem; }
+    .perfume-card p { color: var(--text-muted); font-size: 0.84rem; line-height: 1.55; margin-bottom: 1rem; }
+    .perfume-tags { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+    .perfume-tag { background: var(--lavender-light); color: #7b5ea7; font-size: 0.72rem; padding: 0.25rem 0.65rem; border-radius: 50px; font-weight: 500; }
+    .perfume-card .price { color: var(--pink-deep); font-weight: 700; font-size: 1rem; margin-top: 0.85rem; display: block; }
+
+    /* ENQUIRE BUTTON */
+    .enquire-btn {
+      margin-top: 1rem; width: 100%; padding: 0.75rem 1rem;
+      background: linear-gradient(135deg, var(--pink-deep), var(--lavender));
+      color: white; border: none; border-radius: 50px;
+      font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .enquire-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(232,125,160,0.45); }
+    .enquire-btn:active { transform: scale(0.97); }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(58,45,53,0.55); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white; border-radius: 24px; padding: 2.5rem 2rem;
+      max-width: 420px; width: 100%; text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      animation: popIn 0.3s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-icon { font-size: 3rem; margin-bottom: 0.8rem; display: block; }
+    .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .modal-product { color: var(--pink-deep); font-weight: 700; font-size: 1rem; margin-bottom: 0.8rem; }
+    .modal p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 1.6rem; }
+    .modal-actions { display: flex; flex-direction: column; gap: 0.8rem; }
+    .modal-wa {
+      background: #25d366; color: white; padding: 0.85rem;
+      border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .modal-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37,211,102,0.4); }
+    .modal-call {
+      background: var(--pink-light); color: var(--pink-deep); padding: 0.85rem;
+      border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      transition: background 0.2s;
+    }
+    .modal-call:hover { background: var(--pink); color: white; }
+    .modal-close {
+      background: none; border: none; color: var(--text-muted); font-size: 0.85rem;
+      cursor: pointer; margin-top: 0.5rem; font-family: 'Poppins', sans-serif;
+      padding: 0.4rem; transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--pink-deep); }
+
+    /* TESTIMONIALS */
+    .testimonial-section { background: linear-gradient(135deg, var(--lavender-light), var(--mint-light)); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 3rem auto 0; }
+    .testimonial-card {
+      background: white; border-radius: 20px; padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .stars { color: #f9c74f; font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testimonial-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; font-style: italic; margin-bottom: 1.2rem; }
+    .reviewer { display: flex; align-items: center; gap: 0.8rem; }
+    .reviewer-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+    .reviewer-avatar.pink { background: var(--pink-light); }
+    .reviewer-avatar.lavender { background: var(--lavender-light); }
+    .reviewer-avatar.mint { background: var(--mint-light); }
+    .reviewer-name { font-weight: 600; font-size: 0.9rem; }
+    .reviewer-loc { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* CONTACT */
+    .contact-section { background: var(--pink-light); }
+    .contact-wrap { max-width: 900px; margin: 3rem auto 0; display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: start; }
+    .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 1rem; }
+    .contact-info p { color: var(--text-muted); line-height: 1.7; margin-bottom: 2rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;
+      background: white; padding: 1rem 1.2rem; border-radius: 14px;
+      text-decoration: none; color: var(--text); transition: all 0.2s;
+      box-shadow: 0 2px 12px rgba(232,125,160,0.1);
+    }
+    .contact-item:hover { transform: translateX(5px); box-shadow: 0 6px 20px rgba(232,125,160,0.2); }
+    .contact-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .contact-icon.green { background: #dcf8c6; }
+    .contact-icon.pink { background: var(--pink-light); }
+    .contact-icon.blue { background: #e3f2fd; }
+    .contact-item-text { }
+    .contact-item-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+    .contact-item-value { font-size: 0.9rem; font-weight: 600; }
+    .contact-form { background: white; border-radius: 24px; padding: 2.5rem; box-shadow: 0 8px 30px rgba(232,125,160,0.12); }
+    .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text-muted); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 0.8rem 1rem; border: 2px solid var(--pink-light);
+      border-radius: 12px; font-family: 'Poppins', sans-serif; font-size: 0.9rem;
+      color: var(--text); transition: border 0.2s; outline: none; background: var(--white);
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--pink-deep); }
+    .form-group textarea { height: 110px; resize: none; }
+    .form-submit {
+      width: 100%; padding: 0.9rem; background: linear-gradient(135deg, var(--pink-deep), var(--lavender));
+      color: white; border: none; border-radius: 12px; font-size: 1rem;
+      font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,125,160,0.4); }
+    .success-msg { display: none; text-align: center; color: #2a8c7e; font-weight: 600; margin-top: 1rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--text); color: rgba(255,255,255,0.85);
+      padding: 3rem 2rem; text-align: center;
+    }
+    footer .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--pink); margin-bottom: 0.8rem; }
+    footer p { font-size: 0.85rem; margin-bottom: 1.5rem; opacity: 0.65; }
+    footer .footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+    footer .footer-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    footer .footer-links a:hover { color: var(--pink); }
+    .footer-copy { margin-top: 2rem; font-size: 0.78rem; opacity: 0.4; }
+
+    /* WHATSAPP FLOAT */
+    .whatsapp-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      width: 60px; height: 60px; background: #25d366;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+      text-decoration: none; font-size: 1.8rem;
+      animation: wa-pulse 2.5s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+    @keyframes wa-pulse { 0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.5)} 50%{box-shadow:0 6px 40px rgba(37,211,102,0.8)} }
+
+    /* RESPONSIVE */
+    @media(max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-wrap { grid-template-columns: 1fr; }
+      .stats-bar { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Riyab <span>Fragrance Collection</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#perfumes">Fragrances</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Shop Now</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ Premium Fragrances</div>
+    <h1>Scents That <em>Linger</em> &<br/>Moments That <em>Last</em></h1>
+    <p>Welcome to Riyab Fragrance Collection — your destination for exquisite perfumes, roll-ons, body mists and more. Curated with love, just for you.</p>
+    <div class="hero-btns">
+      <a href="#perfumes" class="btn-primary">🌸 Shop Fragrances</a>
+      <a href="#contact" class="btn-secondary">💬 Enquire Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num">200+</span><div class="stat-label">Happy Clients</div></div>
+  <div class="stat"><span class="stat-num">5★</span><div class="stat-label">Average Rating</div></div>
+  <div class="stat"><span class="stat-num">50+</span><div class="stat-label">Fragrance Products</div></div>
+  <div class="stat"><span class="stat-num">3+</span><div class="stat-label">Years Experience</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div style="max-width:1100px;margin:0 auto;text-align:center">
+    <div class="section-label">Meet the maker</div>
+    <div class="section-title">About Riyab</div>
+  </div>
+  <div class="about-grid">
+    <div class="about-image-wrap">
+      <span class="avatar-icon">👩🏽‍🎨</span>
+      <div class="about-tag">
+        <div class="dot"></div>
+        <span>Available for orders</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">My story</div>
+      <h2>Curating scents, one bottle at a time</h2>
+      <p>Hi, I'm Riyab! I'm a passionate fragrance curator who believes every woman deserves to smell absolutely stunning — without breaking the bank.</p>
+      <p>From long-lasting luxury perfumes and oud collections to convenient roll-ons and refreshing body mists, everything I stock is hand-picked with care, quality, and you in mind.</p>
+      <p>Whether you need a signature everyday scent or the perfect gift — I'm here for it all! 💕</p>
+      <div class="skills-list">
+        <span class="skill-tag lavender">🌸 Perfumes</span>
+        <span class="skill-tag lavender">💧 Roll-Ons</span>
+        <span class="skill-tag">🪵 Oud Collection</span>
+        <span class="skill-tag">🕯️ Body Mists</span>
+        <span class="skill-tag mint">🎁 Gift Sets</span>
+        <span class="skill-tag mint">✨ Luxury Scents</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFUMES -->
+<section class="perfume-section" id="perfumes">
+  <div style="text-align:center">
+    <div class="section-label">Fragrances & More</div>
+    <div class="section-title">Perfumes & Products</div>
+    <p class="section-subtitle">Handpicked scents for every mood and season. From long-lasting perfumes to gentle roll-ons — there's something for everyone.</p>
+  </div>
+  <div class="perfume-grid">
+
+    <!-- Hayati -->
+    <div class="perfume-card">
+      <div class="perfume-img-wrap" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">
+        <img src="https://www.myperfumeshop.com.au/cdn/shop/files/attar-collection-hayati-edp-perfume-cologne-399691.webp?v=1710965915&width=2048"
+             onerror="this.style.display='none'" alt="Hayati Perfume" />
+        <div class="perfume-img-overlay"></div>
+        <span class="perfume-badge">⭐ Best Seller</span>
+      </div>
+      <div class="perfume-body">
+        <h3>Hayati – Attar Collection</h3>
+        <p>A timeless oriental floral. Rose, saffron & warm woods — rich, romantic and long-lasting.</p>
+        <div class="perfume-tags">
+          <span class="perfume-tag">Floral Oriental</span>
+          <span class="perfume-tag">Long-lasting</span>
+          <span class="perfume-tag">Feminine</span>
+        </div>
+        <button class="enquire-btn" onclick="enquireProduct('Hayati – Attar Collection')">💬 Enquire Price</button>
+      </div>
+    </div>
+
+    <!-- 24K Gold -->
+    <div class="perfume-card">
+      <div class="perfume-img-wrap" style="background:linear-gradient(135deg,#fff8e1,#ffe082)">
+        <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?w=400&q=80"
+             onerror="this.style.display='none'" alt="24K Gold Perfume" />
+        <div class="perfume-img-overlay"></div>
+        <span class="perfume-badge">💛 Luxury</span>
+      </div>
+      <div class="perfume-body">
+        <h3>24K Gold Perfume</h3>
+        <p>Golden amber, oud & musk in an iconic gold bottle. Bold, luxurious and unforgettable.</p>
+        <div class="perfume-tags">
+          <span class="perfume-tag">Oud & Amber</span>
+          <span class="perfume-tag">Luxury</span>
+          <span class="perfume-tag">Unisex</span>
+        </div>
+        <button class="enquire-btn" onclick="enquireProduct('24K Gold Perfume')">💬 Enquire Price</button>
+      </div>
+    </div>
+
+    <!-- Riggs London -->
+    <div class="perfume-card">
+      <div class="perfume-img-wrap" style="background:linear-gradient(135deg,#e8eaf6,#c5cae9)">
+        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400&q=80"
+             onerror="this.style.display='none'" alt="Riggs London" />
+        <div class="perfume-img-overlay"></div>
+        <span class="perfume-badge">🇬🇧 London</span>
+      </div>
+      <div class="perfume-body">
+        <h3>Riggs London</h3>
+        <p>Crisp, sophisticated British fragrance. Fresh citrus top notes with a deep, musky base.</p>
+        <div class="perfume-tags">
+          <span class="perfume-tag">Fresh & Citrus</span>
+          <span class="perfume-tag">For Him</span>
+          <span class="perfume-tag">Everyday</span>
+        </div>
+        <button class="enquire-btn" onclick="enquireProduct('Riggs London Perfume')">💬 Enquire Price</button>
+      </div>
+    </div>
+
+    <!-- Lattafa Oud -->
+    <div class="perfume-card">
+      <div class="perfume-img-wrap" style="background:linear-gradient(135deg,#efebe9,#d7ccc8)">
+        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400&q=80"
+             onerror="this.style.display='none'" alt="Lattafa Oud" />
+        <div class="perfume-img-overlay"></div>
+        <span class="perfume-badge">🔥 Popular</span>
+      </div>
+      <div class="perfume-body">
+        <h3>Lattafa – Opulent Oud</h3>
+        <p>Rich Arabian oud with warm spices and sweet resins. Deep, intense and impossible to ignore.</p>
+        <div class="perfume-tags">
+          <span class="perfume-tag">Oud</span>
+          <span class="perfume-tag">Arabian</span>
+          <span class="perfume-tag">Intense</span>
+        </div>
+        <button class="enquire-btn" onclick="enquireProduct('Lattafa Opulent Oud')">💬 Enquire Price</button>
+      </div>
+    </div>
+
+    <!-- Roll-Ons -->
+    <div class="perfume-card">
+      <div class="perfume-img-wrap" style="background:linear-gradient(135deg,#e0f2f1,#b2dfdb)">
+        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=400&q=80"
+             onerror="this.style.display='none'" alt="Roll On Perfume" />
+        <div class="perfume-img-overlay"></div>
+        <span class="perfume-badge">💧 Roll-On</span>
+      </div>
+      <div class="perfume-body">
+        <h3>Perfume Roll-Ons</h3>
+        <p>Concentrated perfume oil in a handy roller bottle. Alcohol-free, skin-friendly, multiple scents.</p>
+        <div class="perfume-tags">
+          <span class="perfume-tag">Alcohol-free</span>
+          <span class="perfume-tag">Portable</span>
+          <span class="perfume-tag">All scents</span>
+        </div>
+        <button class="enquire-btn" onclick="enquireProduct('Perfume Roll-Ons')">💬 Enquire Price</button>
+      </div>
+    </div>
+
+    <!-- Body Mists -->
+    <div class="perfume-card">
+      <div class="perfume-img-wrap" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">
+        <img src="https://images.unsplash.com/photo-1598452963314-b09f397a5c48?w=400&q=80"
+             onerror="this.style.display='none'" alt="Body Mist" />
+        <div class="perfume-img-overlay"></div>
+        <span class="perfume-badge">🌸 Mist</span>
+      </div>
+      <div class="perfume-body">
+        <h3>Body Mists & Sprays</h3>
+        <p>Light, refreshing body sprays — perfect for layering or a breezy top-up anytime of day.</p>
+        <div class="perfume-tags">
+          <span class="perfume-tag">Light wear</span>
+          <span class="perfume-tag">All skin</span>
+          <span class="perfume-tag">Refreshing</span>
+        </div>
+        <button class="enquire-btn" onclick="enquireProduct('Body Mists & Sprays')">💬 Enquire Price</button>
+      </div>
+    </div>
+
+    <!-- Gift Sets -->
+    <div class="perfume-card">
+      <div class="perfume-img-wrap" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">
+        <img src="https://images.unsplash.com/photo-1607006344380-b6775a0824a7?w=400&q=80"
+             onerror="this.style.display='none'" alt="Gift Set" />
+        <div class="perfume-img-overlay"></div>
+        <span class="perfume-badge">🎁 Gift</span>
+      </div>
+      <div class="perfume-body">
+        <h3>Fragrance Gift Sets</h3>
+        <p>Beautifully boxed sets for birthdays, Eid & weddings. Ready to gift, loved every time.</p>
+        <div class="perfume-tags">
+          <span class="perfume-tag">Gift-ready</span>
+          <span class="perfume-tag">Best seller</span>
+          <span class="perfume-tag">All occasions</span>
+        </div>
+        <button class="enquire-btn" onclick="enquireProduct('Fragrance Gift Set')">💬 Enquire Price</button>
+      </div>
+    </div>
+
+    <!-- Oud Mood -->
+    <div class="perfume-card">
+      <div class="perfume-img-wrap" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)">
+        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&q=80"
+             onerror="this.style.display='none'" alt="Oud Mood" />
+        <div class="perfume-img-overlay"></div>
+        <span class="perfume-badge">🌙 Oriental</span>
+      </div>
+      <div class="perfume-body">
+        <h3>Oud Mood Collection</h3>
+        <p>Smoky oud, sweet vanilla and sandalwood — a journey through Arabian nights in every drop.</p>
+        <div class="perfume-tags">
+          <span class="perfume-tag">Smoky</span>
+          <span class="perfume-tag">Vanilla</span>
+          <span class="perfume-tag">Unisex</span>
+        </div>
+        <button class="enquire-btn" onclick="enquireProduct('Oud Mood Collection')">💬 Enquire Price</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section" id="reviews">
+  <div style="text-align:center">
+    <div class="section-label">What clients say</div>
+    <div class="section-title">Loved by Many 💕</div>
+    <p class="section-subtitle">Real words from Riyab's happy clients who keep coming back for more!</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"I ordered the Hayati perfume and it's absolutely divine. Lasts all day, so many compliments. Riyab delivered fast and packaged it beautifully!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar pink">👩🏽</div>
+        <div>
+          <div class="reviewer-name">Amira K.</div>
+          <div class="reviewer-loc">Lagos</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"I ordered three roll-ons and a perfume — all smell amazing and last the whole day. I won't buy fragrance from anywhere else now!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar lavender">👩🏾</div>
+        <div>
+          <div class="reviewer-name">Fatima S.</div>
+          <div class="reviewer-loc">Abuja</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p>"The gift set I bought for my sister was stunning — great packaging and the scents were incredible. Riyab is so helpful and responds fast!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar mint">👩🏽‍🦱</div>
+        <div>
+          <div class="reviewer-name">Hana M.</div>
+          <div class="reviewer-loc">Port Harcourt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div style="text-align:center">
+    <div class="section-label">Get in touch</div>
+    <div class="section-title">Order or Enquire</div>
+    <p class="section-subtitle">Ready to order? Have a question? Reach out and Riyab will get back to you soon! 💌</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h3>Let's find your perfect scent! 🌸</h3>
+      <p>Fill in the form or reach Riyab directly through WhatsApp or phone. She loves hearing from new and returning clients!</p>
+      <a href="https://wa.me/2349158524817" class="contact-item">
+        <div class="contact-icon green">💬</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">WhatsApp</div>
+          <div class="contact-item-value">Chat with Riyab</div>
+        </div>
+      </a>
+      <a href="tel:+2349158524817" class="contact-item">
+        <div class="contact-icon pink">📞</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Phone / Call</div>
+          <div class="contact-item-value">+234 915 852 4817</div>
+        </div>
+      </a>
+      <a href="mailto:riyabfragrance@gmail.com" class="contact-item">
+        <div class="contact-icon blue">✉️</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">riyabfragrance@gmail.com</div>
+        </div>
+      </a>
+    </div>
+    <div class="contact-form">
+      <h3>Send a Message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Fatima Ali" id="name" />
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="+234 ..." id="phone" />
+      </div>
+      <div class="form-group">
+        <label>I'm interested in...</label>
+        <select id="interest">
+          <option value="">Select a category</option>
+          <option>Perfumes</option>
+          <option>Roll-ons & body products</option>
+          <option>Body mists & sprays</option>
+          <option>Gift set</option>
+          <option>Oud collection</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea placeholder="Tell Riyab what you're looking for..." id="message"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm()">Send Message 💌</button>
+      <div class="success-msg" id="success">✅ Message sent! Riyab will reach out to you soon.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRE MODAL -->
+<footer>
+  <div class="footer-logo">Riyab Fragrance Collection</div>
+  <p>Scents that linger. Memories that last. ✨</p>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#perfumes">Fragrances</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Riyab Fragrance Collection. All rights reserved. Made with 💕</div>
+</footer>
+
+<!-- ENQUIRE MODAL -->
+<div class="modal-overlay" id="enquireModal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <span class="modal-icon">🌸</span>
+    <h3>Enquire About Price</h3>
+    <div class="modal-product" id="modalProductName"></div>
+    <p>Reach out to Riyab directly for the latest price and availability. She'd love to help you! 💕</p>
+    <div class="modal-actions">
+      <a href="#" id="modalWA" class="modal-wa" target="_blank">💬 Chat on WhatsApp</a>
+      <a href="tel:+2349158524817" class="modal-call">📞 Call Riyab</a>
+      <button class="modal-close" onclick="closeModal()">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/2349158524817" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  const RIYAB_WHATSAPP = '2349158524817';
+
+  function enquireProduct(productName) {
+    document.getElementById('modalProductName').textContent = productName;
+    const msg = encodeURIComponent(`Hi Riyab! 👋 I'm interested in *${productName}* — could you please share the price and availability? Thank you! 💕`);
+    document.getElementById('modalWA').href = `https://wa.me/${RIYAB_WHATSAPP}?text=${msg}`;
+    document.getElementById('enquireModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('enquireModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('enquireModal')) closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  function submitForm() {
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const interest = document.getElementById('interest').value;
+    const message = document.getElementById('message').value;
+    if (!name || !phone || !interest || !message) {
+      alert('Please fill in all fields before sending! 💕');
+      return;
+    }
+    const msg = encodeURIComponent(`Hi Riyab! 👋\n\nName: ${name}\nPhone: ${phone}\nInterested in: ${interest}\n\nMessage: ${message}\n\nThank you! 💕`);
+    window.open(`https://wa.me/${RIYAB_WHATSAPP}?text=${msg}`, '_blank');
+    document.getElementById('success').style.display = 'block';
+    document.getElementById('name').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('interest').value = '';
+    document.getElementById('message').value = '';
+    setTimeout(() => document.getElementById('success').style.display = 'none', 5000);
+  }
+
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      Object.assign(links.style, {
+        display: 'flex', flexDirection: 'column', positi
